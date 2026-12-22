@@ -1,15 +1,14 @@
-# Target: CMIOT-AX18 (IPQ6018 / AP-CP03-C1)
+# Target: CMIOT-AX18 / 兆能 M2 (ZN-M2) — 纯有线 · 无 Wi-Fi · 无代理 · NSS
+# 基于 LiBwrt/openwrt-6.x (25.12-nss)，替换原仓库 Config/CMIOT-AX18-NSS-BASE.txt
 CONFIG_TARGET_qualcommax=y
 CONFIG_TARGET_qualcommax_ipq60xx=y
 CONFIG_TARGET_qualcommax_ipq60xx_DEVICE_cmiot_ax18=y
 CONFIG_TARGET_ROOTFS_INITRAMFS=n
 CONFIG_TARGET_SQUASHFS_BLOCK_SIZE=1024
-
 # Build Options
 CONFIG_CCACHE=y
 CONFIG_DEVEL=y
 CONFIG_FEED_video=n
-
 # IPv6 & Firewall4 (nftables)
 CONFIG_IPV6=y
 CONFIG_PACKAGE_firewall4=y
@@ -19,15 +18,17 @@ CONFIG_PACKAGE_odhcp6c=y
 CONFIG_PACKAGE_luci-proto-ipv6=y
 CONFIG_PACKAGE_ip6tables-nft=y
 
-# Wi-Fi 6 (ath11k)
-CONFIG_PACKAGE_kmod-ath11k=y
-CONFIG_PACKAGE_kmod-ath11k-ahb=y
-CONFIG_PACKAGE_ath11k-firmware-ipq6018=y
-CONFIG_PACKAGE_ipq-wifi-cmiot_ax18=y
-CONFIG_PACKAGE_wpad-openssl=y
-CONFIG_PACKAGE_iw=y
-CONFIG_PACKAGE_iwinfo=y
-CONFIG_PACKAGE_wireless-regdb=y
+# ===== Wi-Fi 已移除（纯有线，rom 层不含无线驱动/固件/配置）=====
+# CONFIG_PACKAGE_kmod-ath11k is not set
+# CONFIG_PACKAGE_kmod-ath11k-ahb is not set
+# CONFIG_PACKAGE_kmod-ath11k-pci is not set
+# CONFIG_PACKAGE_ath11k-firmware-ipq6018 is not set
+# CONFIG_PACKAGE_ipq-wifi-cmiot_ax18 is not set
+# CONFIG_PACKAGE_wpad-openssl is not set
+# CONFIG_PACKAGE_wpad-basic-openssl is not set
+# CONFIG_PACKAGE_iw is not set
+# CONFIG_PACKAGE_iwinfo is not set
+# CONFIG_PACKAGE_wireless-regdb is not set
 
 # NSS Hardware Offloading & Kernel Networking
 CONFIG_PACKAGE_nss-firmware-ipq60xx=y
@@ -46,29 +47,9 @@ CONFIG_PACKAGE_luci-theme-argon=y
 CONFIG_PACKAGE_luci-app-argon-config=y
 CONFIG_PACKAGE_luci-app-ttyd=y
 
-# ZeroTier
-CONFIG_PACKAGE_luci-app-zerotier=y
-CONFIG_PACKAGE_zerotier=y
-
-# DDNS (Cloudflare + Aliyun + DNSPod)
-CONFIG_PACKAGE_luci-app-ddns=y
-CONFIG_PACKAGE_ddns-scripts=y
-CONFIG_PACKAGE_ddns-scripts-services=y
-CONFIG_PACKAGE_ddns-scripts-cloudflare=y
-CONFIG_PACKAGE_ddns-scripts-aliyun=y
-CONFIG_PACKAGE_ddns-scripts-dnspod=y
-
-# Requested Utilities & Services
-CONFIG_PACKAGE_luci-app-wol=y
-CONFIG_PACKAGE_etherwake=y
+# CPUFreq
 CONFIG_PACKAGE_luci-app-cpufreq=y
 CONFIG_PACKAGE_cpufreq=y
-CONFIG_PACKAGE_luci-proto-wireguard=y
-CONFIG_PACKAGE_wireguard-tools=y
-CONFIG_PACKAGE_kmod-wireguard=y
-CONFIG_PACKAGE_luci-app-vlmcsd=y
-CONFIG_PACKAGE_vlmcsd=y
-CONFIG_PACKAGE_luci-app-arpbind=y
 
 # Diagnostics & Network CLI Tools
 CONFIG_PACKAGE_iputils-ping=y
@@ -84,3 +65,13 @@ CONFIG_PACKAGE_ip-full=y
 CONFIG_PACKAGE_tcpdump-mini=y
 CONFIG_PACKAGE_htop=y
 CONFIG_PACKAGE_autocore=y
+
+# ===== 以下原仓库预装项已全部移除（纯有线硬路由，不需要）=====
+# ZeroTier  : 已移除
+# WireGuard : 已移除
+# DDNS      : 已移除
+# WOL/etherwake : 已移除
+# VLMCSD(KMS) : 已移除
+# ARPBIND   : 已移除
+# Proxy(momo/sing-box/nikki/mihomo) : 已在 PROXY-momo.txt 中清空
+# OpenList  : 已由 OPENLIST-no.txt 排除
